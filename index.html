@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>"A Arte da Guerra" de Sun Tzu e a Liderança Comunicacional</title>
+  <style>
+    :root{
+      --bg:#081014;
+      --card: #f3d3c4;
+      --accent:#811d17da;
+      --muted:#9fb0bb;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      background: linear-gradient(180deg,#b83b34 0%, #07131a 100%);
+      color:#eaf3f7;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding:28px 20px;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--maxw);margin:0 auto}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:14px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      margin-bottom:22px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#fff2e8,#f3d3c4);display:flex;align-items:center;justify-content:center;color:#1b272b;font-weight:800}
+    h1{margin:0;font-size:18px}
+    .lead{margin:0;color:var(--muted);font-size:13px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:center;padding:20px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));margin-bottom:20px}
+    .hero h2{margin:0 0 8px 0}
+    .hero p{margin:0;color:var(--muted)}
+    .enter{margin-top:12px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#f0c282);border:none;color:white;font-weight:700;cursor:pointer}
+
+    section{margin:26px 0;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    section h3{margin:0 0 12px 0}
+    .muted{color:var(--muted);font-size:14px;margin-bottom:10px}
+
+    /* Flip cards */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+    .flip{perspective:1000px}
+    .card{
+      position:relative;height:220px;border-radius:12px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.9,.3,1);cursor:pointer;
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);overflow:hidden;
+    }
+  .card {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: 12px;
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.2,.9,.3,1);
+  cursor: pointer;
+  background: var(--card);
+}
+
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+
+.front {
+  background: rgba(255,255,255,0.03);
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: rgba(0,0,0,0.35); /* FUNDO ESCURO PARA AUMENTAR CONTRASTE */
+  color: #eaf3f7;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+    .front .icon{font-size:36px;margin-bottom:8px;color:var(--accent)}
+    .front h4{margin:6px 0 6px 0}
+    .front p{margin:0;color:var(--muted)}
+    .back{transform:rotateY(180deg);color:var(--muted);font-size:14px}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Accordion */
+    .accordion{display:flex;flex-direction:column;gap:10px}
+    .acc-item{border-radius:10px;background:rgba(255,255,255,0.015);overflow:hidden}
+    .acc-head{display:flex;justify-content:space-between;padding:12px;align-items:center;cursor:pointer}
+    .acc-body{padding:12px;border-top:1px solid rgba(255,255,255,0.02);display:none;color:var(--muted)}
+    .acc-item.open .acc-body{display:block}
+
+    /* Table simple */
+    .table{display:flex;flex-direction:column;gap:8px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.01);align-items:center}
+    .row .title{font-weight:700}
+    .row .desc{color:var(--muted);font-size:14px}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>"A Arte da Guerra" de Sun Tzu &amp; Liderança Comunicacional</h1>
+        
+      </div>
+      <div class="lead" style="font-size:13px;color:var(--muted)">Comunicação Estratégica</div>
+
+</div>
+
+    </header>
+
+    <section class="hero reveal">
+      <div>
+        <h2>"A Arte da Guerra"</h2>
+        <p class="muted">O livro A Arte da Guerra de Sun Tzu escrito no séc. V a.c, é um dos textos estratégicos mais influentes na história. Apesar de ter uma origem bélica, sendo um tratado militar que aborda estratégias e táticas de guerra, este livro tornou-se uma obra de referência em diversas áreas pela sua capacidade de transformar princípios militares em doutrinas aplicáveis a qualquer contexto competitivo. São abordados temas como planeamento, análise, tomada de decisão, conhecimento do ambiente e liderança.</p>
+        <button class="enter" id="enterBtn">Explorar</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+        <div style="width:260px;padding:12px;border-radius:10px;background:linear-gradient(135deg, rgba(184,59,52,0.12), rgba(0,0,0,0.18));">
+          <strong>Objetivo do site</strong>
+          <p class="muted" style="margin-top:8px">O objetivo deste projeto é explorar como os princípios estratégicos apresentados Sun Tzu no séc. V a.c, podem ser adaptados para área da Comunicação Estratégica em pleno séc. XXI. Tal como na guerra, as organizações enfrentam diversos desafios imprevisíveis, ambientes complexos e apresentam a necessidade de agir estrategicamente para alcançar objetivos, proteger a sua reputação e comunicar de uma forma eficaz com o seu público.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flip cards -->
+    <section id="cardsSec">
+      <h3>Conceitos</h3>
+      <p class="muted">Clica num cartão para ver a versão interpretada para comunicação.</p>
+
+      <div class="cards reveal" id="cards">
+        <!-- Liderança -->
+        <div class="flip" role="button" tabindex="0" aria-pressed="false">
+          <div class="card">
+            <div class="card-face front">
+              <div class="icon"></div>
+              <h4>Liderança estratégica</h4>
+              <p class="muted">O líder define a narrativa e orienta a equipa.</p>
+            </div>
+            <div class="card-face back">
+              <p><strong>Liderar na comunicação</strong> significa definir uma visão, decidir prioridades e garantir coerência entre ações e mensagens. O líder atua como realizador: escolhe ângulos, coordena stakeholders e valida a versão final da história que a organização conta.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Motivação -->
+        <div class="flip" role="button" tabindex="0" aria-pressed="false">
+          <div class="card">
+            <div class="card-face front">
+              <div class="icon"></div>
+              <h4>Motivação</h4>
+              <p class="muted">Equipas inspiradas comunicam com autenticidade.</p>
+            </div>
+            <div class="card-face back">
+              <p><strong>Motivar</strong> é criar propósito e pertença. Quando a equipa entende o "porquê" da mensagem, comunica com convicção; a autenticidade surge internamente e é percebida externamente pelos públicos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disciplina -->
+        <div class="flip" role="button" tabindex="0" aria-pressed="false">
+          <div class="card">
+            <div class="card-face front">
+              <div class="icon"></div>
+              <h4>Disciplina</h4>
+              <p class="muted">Processos mantêm consistência e qualidade.</p>
+            </div>
+            <div class="card-face back">
+              <p><strong>Disciplina</strong> traduz-se em rotinas, protocolos e práticas editoriais que garantem consistência. Em comunicação, sistemas claros reduzem erros, aceleram decisões e fortalecem a credibilidade da marca.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Moral -->
+        <div class="flip" role="button" tabindex="0" aria-pressed="false">
+          <div class="card">
+            <div class="card-face front">
+              <div class="icon"></div>
+              <h4>Moral da equipa</h4>
+              <p class="muted">Confiança e união fortalecem desempenho.</p>
+            </div>
+            <div class="card-face back">
+              <p><strong>Moral elevada</strong> aumenta resiliência em crises e capacidade criativa. Equipas que confiam no líder comunicam com mais segurança — um sinal percebido positivamente por públicos e parceiros.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- Relation to UC -->
+    <section class="reveal">
+      <h3>Ligação com Comunicação Estratégica</h3>
+      <p class="muted">Como estes princípios orientam práticas e planos de comunicação.</p>
+      <div class="table" style="margin-top:12px">
+        <div class="row">
+          <div class="title">Conhecimento do Terreno</div>
+          <div class="desc">Análise de Contexto e Públicos</div>
+        </div>
+        <div class="row">
+          <div class="title">Engano Estratégico</div>
+          <div class="desc">Gestão de Perceções e Narrativas</div>
+        </div>
+        <div class="row">
+          <div class="title">Preparação e Planeamento</div>
+          <div class="desc">Plano de Comunicação</div>
+        </div>
+        <div class="row">
+          <div class="title">Moral das Tropas</div>
+          <div class="desc">Cultura Organizacional e Liderança Comunicacional</div>
+        </div>
+        <div class="row">
+          <div class="title">Adaptabilidade</div>
+          <div class="desc">Agilidade Comunicacional</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini-cases accordion -->
+    <section class="reveal">
+      <h3>Casos-Práticos</h3>
+      <p class="muted">Clica para expandir.</p>
+      <div class="accordion" id="cases">
+        <div class="acc-item" id="case1">
+          <div class="acc-head" tabindex="0">
+            <div><strong>Conhecer o Terreno</strong><div class="muted">“Quem conhece o terreno, desloca-se com vantagem.”</div></div>
+            <div>+</div>
+          </div>
+          <div class="acc-body">
+            <p><strong>Antes de uma organização comunicar, precisa de analisar o ambiente externo: tendências, públicos, concorrentes, plataformas e potenciais riscos.</strong> </p>
+            <p><strong>Exemplo:</strong> Uma marca de cosméticos quer lançar uma nova linha de produtos vegan. Antes de comunicar, a equipa faz: Análise de mercado (o “terreno”) → percebe que o público vegan valoriza autenticidade e transparência.  Análise de concorrência → descobre que marcas rivais foram criticadas por greenwashing.  Análise de plataformas → observa que o TikTok é onde surgem conversas sobre produtos sustentáveis.</p>
+            <p class="muted">Decisão: A marca cria uma campanha centrada em provas reais de sustentabilidade, com vídeos curtos e demonstrações no TikTok.</p>
+          </div>
+        </div>
+
+        <div class="acc-item" id="case2">
+          <div class="acc-head" tabindex="0">
+            <div><strong>A Importância da Velocidade</strong><div class="muted">“A estratégia mais eficaz é aquela que se executa antes do adversário reagir.”</div></div>
+            <div>+</div>
+          </div>
+          <div class="acc-body">
+            <p><strong></strong>Na comunicação, velocidade é poder:
+
+Responder rápido evita crises.
+
+Ser o primeiro a comunicar estabelece a narrativa.
+
+Marcar presença nos tópicos em alta gera vantagem competitiva.
+
+Velocidade não é improviso — é preparação, exatamente como Sun Tzu ensina.</p>
+            <p><strong>Exemplo:</strong> Uma marca de roupa sustentável descobre que vai surgir uma reportagem na televisão sobre “fast fashion e poluição”.
+
+A equipa percebe imediatamente que:
+
+O tema vai estar nas tendências.
+
+O público vai procurar alternativas ecológicas.
+
+Os concorrentes vão tentar associar-se à causa.
+Normalmente, isto gera:
+
+Equipas stressadas
+
+Falta de alinhamento interno
+
+Respostas contraditórias aos clientes</p>
+            <p class="muted">Decisão: Antes da reportagem ir ao ar:
+
+Publica um vídeo curto a explicar a sua produção sustentável.
+
+Lança um comunicado no site com dados de transparência.
+
+Ativa anúncios nas redes sociais ligados ao tema.
+
+Prepara respostas para comentários e jornalistas.
+
+Quando a reportagem sai, a marca já está na frente.</p>
+          </div>
+        </div>
+
+        <div class="acc-item" id="case3">
+          <div class="acc-head" tabindex="0">
+            <div><strong>Posicionar as Forças onde Importam </strong><div class="muted">“A arte da guerra consiste em concentrar forças onde o inimigo é fraco.”</div></div>
+            <div>+</div>
+          </div>
+          <div class="acc-body">
+            <p><strong></strong> Num plano de comunicação, isto traduz-se em:
+
+Concentrar esforços nos canais onde o público realmente está.
+
+Não dispersar orçamento e conteúdo em plataformas que não trazem retorno.
+
+Focar mensagens e recursos no ponto estratégico certo.
+
+Isto é exatamente o que Sun Tzu defende:
+não lutar em todos os campos — escolher a batalha certa.</p>
+            <p><strong>Exemplo:</strong> Uma ONG que trabalha com proteção animal tem pouco orçamento para campanhas.
+Inicialmente, tenta comunicar em:
+
+Facebook,
+
+Instagram,
+
+TikTok,
+
+LinkedIn,
+
+Twitter,
+
+Email,
+
+Blog,
+
+mas os resultados são fracos porque o esforço está demasiado espalhado.</p>
+            <p class="muted">Decisão: A equipa decide fazer uma análise simples:
+
+Onde está o público mais ativo?
+
+Onde há mais envolvimento emocional?
+
+Onde as campanhas visuais funcionam melhor?
+
+Resultado da análise:
+
+Instagram = maior alcance e empatia com imagens e vídeos
+
+TikTok = mais partilhas rápidas
+
+Facebook = doações mais elevadas entre pessoas 40+</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">Feito por: Inês Teixeira — Licenciatura em Audiovisual e Multimédia (ESCS)</div>
+    </footer>
+  </div>
+
+  
+
+  <script>
+    // Enter button scroll
+    document.getElementById('enterBtn').addEventListener('click', () => {
+      document.getElementById('cardsSec').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    // Flip cards interactions (click + keyboard)
+    document.querySelectorAll('.flip').forEach(f => {
+      const card = f.querySelector('.card');
+      f.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
+      });
+      f.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('is-flipped');
+        }
+      });
+    });
+
+    // IntersectionObserver reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold:0.15});
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Accordion
+    document.querySelectorAll('.acc-head').forEach(head => {
+      head.addEventListener('click', () => {
+        const parent = head.parentElement;
+        const open = parent.classList.contains('open');
+        document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+        if(!open) parent.classList.add('open');
+      });
+      head.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); head.click();
+        }
+      });
+    });
+
+    // Accessibility: add aria-pressed toggle for flip elements
+    document.querySelectorAll('.flip').forEach(f => {
+      f.addEventListener('click', () => {
+        const pressed = f.getAttribute('aria-pressed') === 'true';
+        f.setAttribute('aria-pressed', (!pressed).toString());
+      });
+    });
+
+  </script>
+</body>
+</html>
